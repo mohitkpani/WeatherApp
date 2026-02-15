@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather Website 🌦️</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="shortcut icon" href="gifs/Logo.png" type="image/x-icon">
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div id="bg"></div>
+  <div class="overlay"></div>
+
+  <!-- Weather Effects Layer -->
+  <div id="effects"></div>
+  <div id="lightning"></div>
+
+  <div class="container">
+
+    <h1 class="title">🌦️ Weather Finder</h1>
+
+    <div class="search-box">
+      <input id="cityInput" type="text" placeholder="Enter city (ex: Bangalore)" />
+      <button id="searchBtn">Search</button>
+    </div>
+
+    <div class="card">
+
+      <div class="top">
+        <div>
+          <h2 id="place">--</h2>
+          <p id="condition">--</p>
+        </div>
+
+        <div class="temp">
+          <h1 id="temp">--°C</h1>
+          <p id="feels">Feels like: --°C</p>
+        </div>
+      </div>
+
+      <div class="grid">
+        <div class="item"><span>💧 Humidity</span><b id="humidity">--%</b></div>
+        <div class="item"><span>🌬️ Wind</span><b id="wind">-- km/h</b></div>
+        <div class="item"><span>🌡️ Pressure</span><b id="pressure">-- mb</b></div>
+        <div class="item"><span>👁️ Visibility</span><b id="visibility">-- km</b></div>
+        <div class="item"><span>☁️ Cloud</span><b id="cloud">--%</b></div>
+        <div class="item"><span>🌧️ Precipitation</span><b id="precip">-- mm</b></div>
+        <div class="item"><span>☀️ UV Index</span><b id="uv">--</b></div>
+        <div class="item"><span>🔥 AQI (PM2.5)</span><b id="aqi">--</b></div>
+      </div>
+
+      <p class="updated" id="updated">Last updated: --</p>
+
+    </div>
+
+  
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

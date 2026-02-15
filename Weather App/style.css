@@ -1,0 +1,339 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", Arial, sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  color: white;
+}
+
+/* Background */
+#bg {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -5;
+  transition: background-image 0.8s ease-in-out;
+}
+
+/* Overlay */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: -4;
+}
+
+/* Container */
+.container {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  gap: 18px;
+  z-index: 5;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  text-shadow: 0px 5px 18px rgba(0, 0, 0, 0.4);
+}
+
+/* Search */
+.search-box {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 520px;
+}
+
+.search-box input {
+  flex: 1;
+  padding: 14px 16px;
+  border: none;
+  outline: none;
+  border-radius: 14px;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.search-box input::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.search-box button {
+  padding: 14px 18px;
+  border: none;
+  cursor: pointer;
+  border-radius: 14px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  transform: scale(1.05);
+}
+
+/* Card */
+.card {
+  width: 100%;
+  max-width: 780px;
+  padding: 22px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(14px);
+  box-shadow: 0px 18px 50px rgba(0, 0, 0, 0.4);
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+#place {
+  font-size: 1.9rem;
+  font-weight: 800;
+}
+
+#condition {
+  opacity: 0.9;
+  margin-top: 4px;
+}
+
+.temp {
+  text-align: right;
+}
+
+.temp h1 {
+  font-size: 3.2rem;
+  font-weight: 900;
+}
+
+.temp p {
+  opacity: 0.9;
+  margin-top: 2px;
+}
+
+/* Grid */
+.grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.item {
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.22);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.item span {
+  opacity: 0.9;
+}
+
+.item b {
+  font-size: 1.05rem;
+}
+
+.updated {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.85;
+}
+
+.note {
+  text-align: center;
+  opacity: 0.9;
+}
+
+/* ==============================
+   WEATHER EFFECTS OVERLAY
+============================== */
+
+#effects {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -2;
+  overflow: hidden;
+}
+
+/* Rain drops */
+.drop {
+  position: absolute;
+  top: -40px;
+  width: 2px;
+  height: 18px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50px;
+  animation: rainFall linear infinite;
+}
+
+@keyframes rainFall {
+  to {
+    transform: translateY(120vh);
+  }
+}
+
+/* Snow flakes */
+.snowflake {
+  position: absolute;
+  top: -20px;
+  width: 10px;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  filter: blur(0.5px);
+  animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+  to {
+    transform: translateY(120vh);
+  }
+}
+
+/* Lightning flash */
+#lightning {
+  position: fixed;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.6);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+}
+
+
+/* ==============================
+   PERFECT MOBILE RESPONSIVENESS
+============================== */
+
+@media (max-width: 768px) {
+
+  body {
+    overflow-y: auto;
+  }
+
+  .container {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .title {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  /* Search bar */
+  .search-box {
+    flex-direction: column;
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  .search-box input {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  .search-box button {
+    width: 100%;
+    padding: 12px;
+    font-size: 1rem;
+  }
+
+  /* Card */
+  .card {
+    width: 100%;
+    max-width: 100%;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  /* Top section */
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  #place {
+    font-size: 1.6rem;
+  }
+
+  #condition {
+    font-size: 1rem;
+  }
+
+  .temp {
+    text-align: left;
+  }
+
+  .temp h1 {
+    font-size: 2.4rem;
+  }
+
+  .temp p {
+    font-size: 0.95rem;
+  }
+
+  /* Grid becomes single column */
+  .grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .item {
+    padding: 12px;
+    font-size: 0.95rem;
+    border-radius: 14px;
+  }
+
+  .item b {
+    font-size: 1rem;
+  }
+
+  .updated {
+    font-size: 0.85rem;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .note {
+    font-size: 0.85rem;
+    text-align: center;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 400px) {
+  .title {
+    font-size: 1.45rem;
+  }
+
+  .temp h1 {
+    font-size: 2.2rem;
+  }
+}
